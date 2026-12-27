@@ -1,0 +1,20 @@
+name: Untouched forms
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  noop-save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run sample & npx wait-on http://localhost:4173/users/7/edit
+      - run: node dist/cli.js -c sample-app/try-comment.config.json --format github
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
