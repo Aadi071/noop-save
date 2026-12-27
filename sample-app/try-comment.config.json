@@ -1,0 +1,9 @@
+{
+  "baseUrl": "http://localhost:4173",
+  "restore": "node restore.mjs",
+  "forms": [
+    { "page": "/customers/7/edit", "record": "/api/customers/7" },
+    { "page": "/events/6/edit", "record": "/api/events/6" },
+    { "page": "/users/7/edit", "record": "/api/users/7" }
+  ]
+}
