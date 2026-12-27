@@ -1,0 +1,24 @@
+{
+  "baseUrl": "http://localhost:4173",
+  "restore": "node restore.mjs",
+  "forms": [
+    { "page": "/invoices/12/edit", "record": "/api/invoices/12" },
+    { "page": "/customers/7/edit", "record": "/api/customers/7" },
+    { "page": "/products/5/edit", "record": "/api/products/5" },
+    { "page": "/profiles/3/edit", "record": "/api/profiles/3" },
+    { "page": "/accounts/4/edit", "record": "/api/accounts/4" },
+    { "page": "/holidays/2/edit", "record": "/api/holidays/2" },
+    { "page": "/events/6/edit", "record": "/api/events/6" },
+    { "page": "/reminders/9/edit", "record": "/api/reminders/9" },
+    { "page": "/contracts/8/edit", "record": "/api/contracts/8" },
+    { "page": "/articles/1/edit", "record": "/api/articles/1" },
+    { "page": "/notices/1/edit", "record": "/api/notices/1" },
+    { "page": "/rates/5/edit", "record": "/api/rates/5" },
+    { "page": "/teams/2/edit", "record": "/api/teams/2" },
+    { "page": "/orders/3/edit", "record": "/api/orders/3" },
+    { "page": "/users/7/edit", "record": "/api/users/7" },
+    { "page": "/settings/1/edit", "record": "/api/settings/1" },
+    { "page": "/labels/1/edit", "record": "/api/labels/1" },
+    { "page": "/slow/1/edit", "record": "/api/slow/1" }
+  ]
+}

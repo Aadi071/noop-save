@@ -1,0 +1,26 @@
+name: Wrong result
+description: A form that is right is reported, a mistake is missing, or a form could not be checked
+labels: [bug]
+body:
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of `noop-save`
+      description: Remove anything private first, or use `--hide-values`. One form is enough
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: form
+    attributes:
+      label: The form
+      description: What Save sends, and what the server does with it. The code, or a few words. Which framework and form library?
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of noop-save, Playwright and Node

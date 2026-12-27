@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "noop-save report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["baseUrl", "forms", "notes"],
+  "properties": {
+    "baseUrl": { "type": "string" },
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page", "record", "status", "reason", "changes", "expected", "timezones", "comparable", "restored"],
+        "properties": {
+          "page": { "type": "string", "description": "Address of the edit page, as it was given" },
+          "record": { "type": ["string", "null"], "description": "Address of the record. null when none was given: then the request was compared with what the page loaded, which is less certain" },
+          "status": { "enum": ["same", "changed", "unchecked"], "description": "\"unchecked\" means that nothing is known about this form" },
+          "reason": { "type": "string", "description": "Why it is the same, or why it could not be checked. With \"changed\": empty, or why Save failed" },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["field", "kind", "when", "timezones"],
+              "properties": {
+                "field": { "type": "string", "description": "Such as items[2].price. Empty for the whole record" },
+                "kind": { "enum": ["wiped", "blank", "filled", "day", "time", "type", "text", "newline", "format", "rounded", "order", "recreated", "changed"] },
+                "before": { "description": "Left out when the field was missing, and with --hide-values" },
+                "after": { "description": "Left out when the field is missing, and with --hide-values" },
+                "when": { "enum": ["save", "open"], "description": "\"open\" when only opening the page changed it" },
+                "timezones": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "The time zones in which it was seen" }
+              }
+            }
+          },
+          "expected": { "type": "array", "items": { "type": "string" }, "description": "Fields that every save changes, such as updatedAt" },
+          "timezones": { "type": "array", "items": { "type": "string" }, "description": "The time zones in which the form was checked" },
+          "comparable": { "type": "boolean", "description": "Whether every time zone started from the same record" },
+          "restored": { "type": ["boolean", "null"], "description": "Whether the record is as it was before. null when it cannot be known" }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}
